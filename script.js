@@ -1,4 +1,4 @@
-const API_URL = 'https://api-web-360v1-production.up.railway.app/';
+const API_URL = 'https://api-web-360v1-production.up.railway.app'; 
 
 const startBtn = document.getElementById('startBtn');
 const pauseBtn = document.getElementById('pauseBtn');
