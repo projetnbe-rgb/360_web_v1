@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Social Video Saver - YouTube, TikTok & Facebook</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="animated-bg">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+        <div class="bg-blob blob-4"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <div class="header">
+            <div class="brand-wrapper">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-film brand-logo-icon"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">Social Saver</span>
+                    <span class="brand-subtitle">Multi-Plateforme</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="platform-tabs">
+            <button class="platform-tab active" data-platform="youtube">
+                <i class="fa-brands fa-youtube" style="color:#FF0000"></i>
+                <span>YouTube</span>
+            </button>
+            <button class="platform-tab" data-platform="tiktok">
+                <i class="fa-brands fa-tiktok tiktok-icon"></i>
+                <span>TikTok</span>
+            </button>
+            <button class="platform-tab" data-platform="facebook">
+                <i class="fa-brands fa-facebook-f" style="color:#1877F2"></i>
+                <span>Facebook</span>
+            </button>
+        </div>
+
+        <div class="input-group">
+            <div class="input-wrapper">
+                <i class="fa-solid fa-link input-icon"></i>
+                <input type="text" class="url-input" id="urlInput" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ" placeholder="Collez le lien (YouTube, TikTok, Facebook)...">
+                <button class="clear-btn" id="clearBtn" title="Effacer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <button class="download-btn" id="startBtn">
+                <i class="fa-solid fa-download"></i>
+                <span>Télécharger</span>
+            </button>
+        </div>
+
+        <div class="options-row">
+            <div class="select-wrapper">
+                <select id="qualitySelect">
+                    <option value="1080p">Vidéo MP4 (1080p) <i class="fa-solid fa-star"></i></option>
+                    <option value="720p">Vidéo MP4 (720p)</option>
+                    <option value="480p">Vidéo MP4 (480p)</option>
+                    <option value="360p">Vidéo MP4 (360p)</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+            <div class="select-wrapper">
+                <select id="formatSelect">
+                    <option value="mp4">MP4 <i class="fa-solid fa-film"></i></option>
+                    <option value="mp3">MP3 (Audio) <i class="fa-solid fa-music"></i></option>
+                    <option value="webm">WEBM</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBar">
+                    <div class="progress-shine"></div>
+                </div>
+            </div>
+            <span class="progress-text" id="progressText">0%</span>
+        </div>
+
+        <div class="controls-row">
+            <button class="control-btn" id="pauseBtn" title="Pause">
+                <i class="fa-solid fa-pause"></i>
+                <span>Pause</span>
+            </button>
+            <button class="control-btn danger" id="cancelBtn" title="Annuler">
+                <i class="fa-solid fa-xmark"></i>
+                <span>Annuler</span>
+            </button>
+            <button class="control-btn success" id="folderBtn" title="Ouvrir le dossier">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Dossier</span>
+            </button>
+        </div>
+
+        <div class="preview-card" id="previewCard">
+            <div class="thumbnail-container" id="thumbnailContainer">
+                <div class="thumbnail-placeholder" id="thumbnailPlaceholder">
+                    <div class="play-icon">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="thumbnail-overlay">
+                    <span class="duration-badge" id="durationBadge"><i class="fa-regular fa-clock"></i> 03:45</span>
+                    <div class="platform-badge" id="platformBadge">
+                        <span>YT</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-info">
+                <div class="video-title" id="videoTitle">lofi hip hop radio - beats to relax/study to <i class="fa-solid fa-mug-hot"></i></div>
+                <div class="video-meta">
+                    <div class="author-avatar" id="authorAvatar">
+                        <span>L</span>
+                    </div>
+                    <div class="meta-text">
+                        <span class="author-name" id="authorName">Lofi Girl</span>
+                        <span class="video-stats" id="videoStats"><i class="fa-solid fa-eye"></i> 12 M vues · <i class="fa-regular fa-clock"></i> Il y a 2 ans</span>
+                    </div>
+                </div>
+                <div class="quality-tags">
+                    <span class="watermark-badge quality"><i class="fa-solid fa-star"></i> HD 1080p</span>
+                    <span class="watermark-badge format"><i class="fa-solid fa-film"></i> MP4</span>
+                    <span class="watermark-badge size" id="sizeBadge"><i class="fa-solid fa-database"></i> ~245 MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon yt">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="feature-text">Téléchargement Rapide</span>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon tt">
+                    <i class="fa-solid fa-share-nodes"></i>
+                </div>
+                <span class="feature-text">Multi-Plateforme</span>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon fb">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <span class="feature-text">Sécurisé & Privé</span>
+            </div>
+        </div>
+
+    </div> -->
+
+<script src="script.js"></script>
+</body>
+</html>
